@@ -62,7 +62,7 @@ requires a physically qualified waypoint export before firmware replay.
 
 ## D1 tabletop pickup
 
-**Current firmware procedure:** [SDD_SERIAL_DEMO.md](SDD_SERIAL_DEMO.md). The commands and pose records below document earlier bring-up and may describe older motor settings or routes. Build with `PLEXUS_ARM_APP=ON` and `PLEXUS_ARM_D1=ON`; the current cold-start position P gains are `1600, 1800, 1600, 2200, 1000, 1000` for IDs `11, 12, 13, 1, 2, 3`, with Goal PWM ceiling `885`. The current tabletop demo requires an empty `E` test, `F` confirmation, `Y` ring alignment, one loaded `N` trial, and `B` board-support confirmation before `A` repeat. Send `x` to stop. Keep the arm supported during reset or power changes.
+**Current firmware procedure:** [SDD_SERIAL_DEMO.md](SDD_SERIAL_DEMO.md). The commands and pose records below document earlier bring-up and may describe older motor settings or routes. Build with `PLEXUS_ARM_APP=ON` and `PLEXUS_ARM_D1=ON`; the current cold-start position P gains are `1600, 1800, 1600, 2200, 1000, 1000` for IDs `11, 12, 13, 1, 2, 3`, with Goal PWM ceiling `885`. On FRDM RESET, a healthy empty arm now attempts a guarded return to saved rest from its measured pose. The tabletop demo uses `Y` ring alignment, one loaded `N` trial, and `B` board-support confirmation before `A` repeat; `E` and `F` select the higher, uncalibrated endpoint for the current session. Send `x` to stop. Keep the arm supported during reset or power changes.
 
 The supervised D1 console uses the FRDM and shield for every motor command.
 The laptop runs a serial terminal at 115200 baud. Use the shield setup in

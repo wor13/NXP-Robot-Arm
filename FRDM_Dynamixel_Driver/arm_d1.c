@@ -28,13 +28,14 @@
 #define TABLETOP_LIFT_WRIST_COUNTS 1736
 #define ARRIVAL_REPORT_US 2000000u
 #define MAX_ROUTE_DELTA_COUNTS 1600
-#define STARTUP_REST_WINDOW_COUNTS 25
+#define STARTUP_REST_MAX_DELTA_COUNTS 4095
 #define FOLLOWING_ERROR_COUNTS 24
 #define STALL_TIME_US 750000u
 #define ARRIVAL_TIMEOUT_US 8000000u
 #define DEMO_TOP_SHOULDER_COUNTS 2210
 #define DEMO_TOP_WRIST_COUNTS 1506
 #define DEMO_EXTRA_COUNTS 90
+#define TRANSFER_BASE_COUNTS 114 /* 10 degrees at 4096 counts/revolution */
 #define DEMO_PROFILE_VELOCITY 3u
 #define DEMO_DESCENT_VELOCITY 2u
 #define DEMO_PROFILE_ACCELERATION 1u
@@ -78,6 +79,15 @@ static int32_t demo_grip_position;
 static descent_sample_t descent_trace[DEMO_TRACE_SAMPLES];
 static unsigned descent_trace_count;
 static unsigned motion_step_counts = MAX_FRAME_STEP_COUNTS;
+typedef enum { TRANSFER_IDLE, TRANSFER_RIGHT_TOP, TRANSFER_RIGHT_BOTTOM,
+               TRANSFER_LOADED_RIGHT_BOTTOM, TRANSFER_LOADED_LEFT_BOTTOM } transfer_stage_t;
+static transfer_stage_t transfer_stage;
+static int transfer_sign;
+static bool transfer_empty_verified;
+static bool transfer_loaded_verified;
+static int32_t transfer_grip_width;
+static int32_t transfer_origin[ARM_AXES];
+static bool transfer_origin_set;
 
 static void freeze_healthy_arm_motors(void);
 static bool near_saved_pose(unsigned slot, int32_t tolerance);
@@ -94,13 +104,6 @@ static const taught_pose_t verified_poses[POSE_COUNT] = {
     {{2085, 750, 3096, 2458, 2101}, {2083, 748, 3110, 2467, 2102}, true},
 };
 
-/* Empty, operator-observed power-on staging pose. The 2026-11-23 direct
- * return from this pose to rest was physically clear; see config record. */
-static const int32_t startup_staging_pose[ARM_AXES] = {2030, 748, 3170, 2941, 2027};
-/* Empty start observed on 2026-11-25; its guarded return to rest was
- * completed and the physical resting shape was confirmed by the operator. */
-static const int32_t startup_staging_pose_2[ARM_AXES] = {2073, 747, 3167, 2927, 2053};
-
 /* Physically observed rest-to-left-post-pregrip joint interpolation, 2026-11-18.
  * The continuous route follows the same joint-space line as the 19 settled
  * segments in config/rest_to_left_post_pregrip_20261118.json. */
@@ -113,6 +116,11 @@ static bool fault(uint8_t id, const char *message)
     if ((motion_active || demo_active) && !stopping)
     {
         motion_active = false;
+        transfer_stage = TRANSFER_IDLE;
+        transfer_empty_verified = false;
+        transfer_loaded_verified = false;
+        transfer_origin_set = false;
+        demo_return_verified = false;
         stop_latched = true;
         freeze_healthy_arm_motors();
     }
@@ -630,17 +638,30 @@ static void report_grip(const char *status, const arm_motor_t *jaw)
 
 /* Detect contact from sustained jaw current and encoder lag. This avoids
  * driving a large ring toward the smaller ring's fixed 910-count goal. */
-static void adaptive_grip(void)
+static bool near_transfer_bottom(int side)
+{
+    for (unsigned i = 0; i < ARM_AXES; ++i)
+    {
+        const int32_t target = (transfer_origin_set ? transfer_origin[i] :
+                                verified_poses[0].goal[i]) +
+                               (i == 0u ? side * TRANSFER_BASE_COUNTS : 0);
+        if (abs(motors[i].position - target) > 20)
+            return false;
+    }
+    return true;
+}
+
+static void adaptive_grip(int side)
 {
     arm_motor_t *jaw = &motors[GRIPPER];
     adaptive_grip_detected = false;
     if (!prepare(true))
         return;
-    if (!near_saved_pose(0u, 20) || abs(jaw->position - OPEN_COUNTS) > ARRIVAL_COUNTS ||
+    if (!near_transfer_bottom(side) || abs(jaw->position - OPEN_COUNTS) > ARRIVAL_COUNTS ||
         jaw->moving || jaw->temperature_c >= 40u ||
         !in_limits(GRIPPER, GRIP_COUNTS) || abs(jaw->current_raw) > 40)
     {
-        (void)fault(jaw->id, "Adaptive grip requires a cool, open jaw at tabletop pickup");
+        (void)fault(jaw->id, "Adaptive grip requires a cool, open jaw at the selected tabletop spot");
         return;
     }
     for (int32_t target = jaw->goal - GRIP_STEP_COUNTS;
@@ -1363,6 +1384,30 @@ static bool load_verified_tabletop_poses(void)
     return true;
 }
 
+static bool rehold_at_reset_encoders(void)
+{
+    uint8_t ids[ARM_AXES];
+    uint32_t values[ARM_AXES];
+    for (unsigned i = 0; i < ARM_AXES; ++i)
+    {
+        ids[i] = motors[i].id;
+        values[i] = (uint32_t)motors[i].position;
+    }
+    if (!check(dxl_sync_write_u32(DXL_ADDR_GOAL_POSITION, ids, values, ARM_AXES), ids[0]))
+        return false;
+    const uint32_t start = dxl_port_now();
+    do
+    {
+        if (!feedback(true))
+            return false;
+        for (unsigned i = 0; i < ARM_AXES; ++i)
+            if (motors[i].goal != (int32_t)values[i] ||
+                abs(motors[i].position - (int32_t)values[i]) > ARRIVAL_COUNTS)
+                return fault(motors[i].id, "Reset rehold did not settle at measured position");
+    } while (dxl_port_elapsed_us(start) < 300000u);
+    return true;
+}
+
 static void guarded_startup_at_rest(void)
 {
     const taught_pose_t *const rest = &verified_poses[3];
@@ -1376,51 +1421,43 @@ static void guarded_startup_at_rest(void)
         torque_on += motors[i].torque == 1u ? 1u : 0u;
     if (torque_on == ARM_MOTOR_COUNT)
     {
-        demo_has_hold = feedback(true);
-        if (demo_has_hold)
-        {
-            (void)load_verified_tabletop_poses();
-            PRINTF("AUTO START: motors already holding; existing goals preserved. Read r before motion.\r\n");
-        }
-        return;
+        if (!feedback(true) || !rehold_at_reset_encoders())
+            return;
+        demo_has_hold = true;
     }
-    if (torque_on)
+    else if (torque_on)
     {
         PRINTF("AUTO START REFUSED: mixed torque state; support the arm and inspect.\r\n");
         return;
     }
-    for (unsigned i = 0; i < ARM_MOTOR_COUNT; ++i)
-        if (motors[i].moving)
+    else
+    {
+        for (unsigned i = 0; i < ARM_MOTOR_COUNT; ++i)
+            if (motors[i].moving)
+            {
+                PRINTF("AUTO START REFUSED: ID %u still moving; no startup goals sent.\r\n",
+                       motors[i].id);
+                return;
+            }
+        if (!set_moderate_hold_settings() || !establish_hold())
         {
-            PRINTF("AUTO START REFUSED: ID %u still moving; no startup goals sent.\r\n",
-                   motors[i].id);
+            PRINTF("AUTO START INCOMPLETE: support the arm and inspect the readback.\r\n");
             return;
         }
-    bool near_rest = true, near_staging = true, near_staging_2 = true;
-    for (unsigned i = 0; i < ARM_AXES; ++i)
-    {
-        if (abs(motors[i].position - rest->goal[i]) > STARTUP_REST_WINDOW_COUNTS)
-            near_rest = false;
-        if (abs(motors[i].position - startup_staging_pose[i]) > STARTUP_REST_WINDOW_COUNTS)
-            near_staging = false;
-        if (abs(motors[i].position - startup_staging_pose_2[i]) > STARTUP_REST_WINDOW_COUNTS)
-            near_staging_2 = false;
     }
-    if (!set_moderate_hold_settings() || !establish_hold() ||
-        !load_verified_tabletop_poses())
+    if (!load_verified_tabletop_poses())
     {
-        PRINTF("AUTO START INCOMPLETE: support the arm and inspect the readback.\r\n");
+        PRINTF("AUTO START INCOMPLETE: saved poses failed validation.\r\n");
         return;
     }
-    if (!near_rest && !near_staging && !near_staging_2)
+    if (abs(motors[GRIPPER].current_raw) > 40)
     {
-        PRINTF("AUTO START HOLDING: settings applied and all motors hold their measured positions. No verified path to rest from this pose; no travel commanded.\r\n");
+        PRINTF("AUTO START HOLDING: jaw load detected; remove the object before resetting to rest.\r\n");
         return;
     }
-    PRINTF("AUTO START: recognized %s pose; beginning guarded return to rest.\r\n",
-           near_rest ? "rest" : (near_staging ? "empty staging" : "empty staging 2"));
-    if (arm_move(rest->goal, rest->measured, 500))
-        PRINTF("AUTO START READY: holding at taught rest. Tabletop route needs an empty-jaw rehearsal.\r\n");
+    PRINTF("AUTO START: moving from the measured pose to taught rest. Send x to stop.\r\n");
+    if (arm_move(rest->goal, rest->measured, STARTUP_REST_MAX_DELTA_COUNTS))
+        PRINTF("AUTO START READY: holding at taught rest.\r\n");
 }
 
 static void acknowledge_safe_stop(void)
@@ -1536,7 +1573,7 @@ static bool demo_grip_and_round_trip(void)
 {
     if (cancel_arm_wait() || !demo_health())
         return false;
-    adaptive_grip();
+    adaptive_grip(0);
     if (stop_latched || !adaptive_grip_detected || !demo_health() ||
         abs(motors[GRIPPER].current_raw) < 40)
         return fault(3u, "Ring contact not sustained; leave jaws holding and inspect");
@@ -1645,6 +1682,192 @@ static void demo_confirm_return(void)
     PRINTF("RETURN VERIFIED for this session. With ring centered, send A for repeat; x or transmitted Ctrl+C stops.\r\n");
 }
 
+/* The right placement is the same tabletop joint shape with only the base
+ * turned ten degrees. This is a taught-demo approximation, not Cartesian IK.
+ * Verify the empty route and one loaded round trip before auto repetition. */
+static bool transfer_vertical(int side, bool lift)
+{
+    int32_t goal[ARM_AXES], expected[ARM_AXES];
+    const int32_t extra = demo_extension_confirmed ? DEMO_EXTRA_COUNTS : 0;
+    for (unsigned i = 0; i < ARM_AXES; ++i)
+    {
+        goal[i] = transfer_origin[i];
+        expected[i] = transfer_origin[i];
+    }
+    goal[0] += side * TRANSFER_BASE_COUNTS;
+    expected[0] += side * TRANSFER_BASE_COUNTS;
+    if (lift)
+    {
+        goal[1] = DEMO_TOP_SHOULDER_COUNTS - extra;
+        goal[3] = DEMO_TOP_WRIST_COUNTS + extra;
+        expected[1] = 2226 - extra;
+        expected[3] = 1509 + extra;
+    }
+    return arm_move_profiled(goal, expected, 300,
+                             lift ? DEMO_PROFILE_VELOCITY : DEMO_DESCENT_VELOCITY,
+                             lift ? DEMO_PROFILE_TIMEOUT_US : DEMO_DESCENT_TIMEOUT_US) &&
+           demo_health();
+}
+
+static bool transfer_rotate(int side)
+{
+    int32_t goal[ARM_AXES], expected[ARM_AXES];
+    for (unsigned i = 0; i < ARM_AXES; ++i)
+    {
+        goal[i] = motors[i].goal;
+        expected[i] = motors[i].position;
+    }
+    goal[0] = transfer_origin[0] + side * TRANSFER_BASE_COUNTS;
+    expected[0] = goal[0];
+    return arm_move_profiled(goal, expected, 120, DEMO_PROFILE_VELOCITY,
+                             DEMO_PROFILE_TIMEOUT_US) && demo_health();
+}
+
+static bool transfer_grip(int side)
+{
+    if (cancel_arm_wait() || !demo_health())
+        return false;
+    adaptive_grip(side);
+    if (stop_latched || !adaptive_grip_detected || !demo_health() ||
+        abs(motors[GRIPPER].current_raw) < 40)
+        return fault(3u, "Transfer grip contact not sustained");
+    if (transfer_grip_width &&
+        abs(motors[GRIPPER].position - transfer_grip_width) > 30)
+        return fault(3u, "Transfer grasp width changed; inspect ring placement");
+    transfer_grip_width = motors[GRIPPER].position;
+    return true;
+}
+
+static void transfer_empty_probe(int sign)
+{
+    if (transfer_stage != TRANSFER_IDLE || !prepare(true) || stop_latched ||
+        !near_saved_pose(0u, 20) ||
+        abs(motors[GRIPPER].position - OPEN_COUNTS) > ARRIVAL_COUNTS)
+    {
+        (void)fault(0u, "Z+ or Z- needs open, empty jaws at tabletop");
+        return;
+    }
+    transfer_empty_verified = false;
+    transfer_loaded_verified = false;
+    transfer_sign = sign;
+    for (unsigned i = 0; i < ARM_AXES; ++i)
+        transfer_origin[i] = motors[i].position;
+    transfer_origin_set = true;
+    demo_active = true;
+    const bool reached = transfer_vertical(0, true) && transfer_rotate(sign);
+    demo_active = false;
+    if (reached)
+    {
+        transfer_stage = TRANSFER_RIGHT_TOP;
+        PRINTF("EMPTY TRANSFER at raised rotated pose. Confirm it moved RIGHT; send ZB to lower there, or Z0 to return without lowering.\r\n");
+    }
+}
+
+static void transfer_empty_lower(void)
+{
+    if (transfer_stage != TRANSFER_RIGHT_TOP || !prepare(true) || stop_latched)
+    {
+        PRINTF("ZB requires the raised empty rotated pose from Z+ or Z-.\r\n");
+        return;
+    }
+    demo_active = true;
+    const bool reached = transfer_vertical(transfer_sign, false);
+    demo_active = false;
+    if (reached)
+    {
+        transfer_stage = TRANSFER_RIGHT_BOTTOM;
+        PRINTF("EMPTY TRANSFER at right tabletop. Confirm pads clear the board and placement spot; send ZV to return and validate.\r\n");
+    }
+}
+
+static void transfer_empty_return(bool from_right_bottom)
+{
+    if (transfer_stage != (from_right_bottom ? TRANSFER_RIGHT_BOTTOM : TRANSFER_RIGHT_TOP) ||
+        !prepare(true) || stop_latched)
+    {
+        PRINTF("Z0 requires raised rotation; ZV requires the inspected right tabletop pose.\r\n");
+        return;
+    }
+    demo_active = true;
+    const bool returned = (!from_right_bottom || transfer_vertical(transfer_sign, true)) &&
+                          transfer_rotate(0) && transfer_vertical(0, false);
+    demo_active = false;
+    if (returned)
+    {
+        transfer_stage = TRANSFER_IDLE;
+        transfer_empty_verified = from_right_bottom;
+        PRINTF(from_right_bottom ?
+               "EMPTY RIGHT ROUTE VERIFIED for this session. Send Y, then S for a loaded round trip.\r\n" :
+               "EMPTY PROBE returned. Try the opposite sign if the base moved left.\r\n");
+    }
+}
+
+static void transfer_loaded_start(void)
+{
+    if (!transfer_empty_verified || transfer_stage != TRANSFER_IDLE || !demo_preflight())
+    {
+        PRINTF("S requires the verified empty right route and Y ring alignment at original tabletop.\r\n");
+        return;
+    }
+    demo_active = true;
+    const bool reached = transfer_grip(0) && transfer_vertical(0, true) &&
+                         transfer_rotate(transfer_sign) &&
+                         transfer_vertical(transfer_sign, false);
+    demo_active = false;
+    if (reached)
+    {
+        transfer_stage = TRANSFER_LOADED_RIGHT_BOTTOM;
+        PRINTF("LOADED TRANSFER at right tabletop with jaws closed. Confirm the ring fully rests there, then send S1.\r\n");
+    }
+}
+
+static void transfer_loaded_return(void)
+{
+    if (transfer_stage != TRANSFER_LOADED_RIGHT_BOTTOM || !prepare(true) || stop_latched)
+    {
+        PRINTF("S1 requires a loaded S transfer and visual confirmation that the ring rests at the right spot.\r\n");
+        return;
+    }
+    demo_active = true;
+    const bool returned = jaw_move(false) && transfer_grip(transfer_sign) &&
+                          transfer_vertical(transfer_sign, true) &&
+                          transfer_rotate(0) && transfer_vertical(0, false);
+    demo_active = false;
+    if (returned)
+    {
+        transfer_stage = TRANSFER_LOADED_LEFT_BOTTOM;
+        PRINTF("LOADED TRANSFER back at original tabletop with jaws closed. Confirm full board support, then send S2.\r\n");
+    }
+}
+
+static void transfer_loaded_finish(void)
+{
+    if (transfer_stage != TRANSFER_LOADED_LEFT_BOTTOM || !prepare(true) || stop_latched)
+    {
+        PRINTF("S2 requires a loaded S1 return and visual confirmation that the ring rests at the original spot.\r\n");
+        return;
+    }
+    demo_active = true;
+    const bool opened = jaw_move(false);
+    demo_active = false;
+    if (opened)
+    {
+        transfer_stage = TRANSFER_IDLE;
+        transfer_loaded_verified = true;
+        demo_return_verified = true;
+        PRINTF("ONE LOADED RIGHT ROUND TRIP VERIFIED for this session. With ring centered, send A to repeat; x stops.\r\n");
+    }
+}
+
+static bool transfer_full_cycle(void)
+{
+    return transfer_grip(0) && transfer_vertical(0, true) &&
+           transfer_rotate(transfer_sign) &&
+           transfer_vertical(transfer_sign, false) && jaw_move(false) &&
+           transfer_grip(transfer_sign) && transfer_vertical(transfer_sign, true) &&
+           transfer_rotate(0) && transfer_vertical(0, false) && jaw_move(false);
+}
+
 static void demo_repeat(void)
 {
     if (!demo_return_verified || !demo_preflight())
@@ -1657,11 +1880,12 @@ static void demo_repeat(void)
     PRINTF("AUTO REPEAT running. Send x or ASCII Ctrl+C (ETX) to stop.\r\n");
     for (;;)
     {
-        if (cancel_arm_wait() || !demo_grip_and_round_trip())
+        if (cancel_arm_wait() ||
+            (transfer_loaded_verified ? !transfer_full_cycle() :
+             (!demo_grip_and_round_trip() || !jaw_move(false))) ||
+            !demo_health())
             break;
-        if (!jaw_move(false) || !demo_health())
-            break;
-        PRINTF("AUTO REPEAT cycle %lu complete; ring released at tabletop.\r\n", ++cycle);
+        PRINTF("AUTO REPEAT cycle %lu complete; ring released at original tabletop.\r\n", ++cycle);
         if (cancel_arm_wait())
             break;
     }
@@ -1839,6 +2063,11 @@ static void process(const char *line)
 {
     if (line[0] == 'x' && !line[1])
     {
+        transfer_loaded_verified = false;
+        transfer_empty_verified = false;
+        transfer_stage = TRANSFER_IDLE;
+        transfer_origin_set = false;
+        demo_return_verified = false;
         stop_latched = true;
         freeze_healthy_arm_motors();
         return;
@@ -1858,6 +2087,41 @@ static void process(const char *line)
     if (line[0] == 'T' && !line[1])
     {
         move_rest_to_tabletop();
+        return;
+    }
+    if (line[0] == 'Z' && (line[1] == '+' || line[1] == '-') && !line[2])
+    {
+        transfer_empty_probe(line[1] == '+' ? 1 : -1);
+        return;
+    }
+    if (line[0] == 'Z' && line[1] == '0' && !line[2])
+    {
+        transfer_empty_return(false);
+        return;
+    }
+    if (line[0] == 'Z' && line[1] == 'B' && !line[2])
+    {
+        transfer_empty_lower();
+        return;
+    }
+    if (line[0] == 'Z' && line[1] == 'V' && !line[2])
+    {
+        transfer_empty_return(true);
+        return;
+    }
+    if (line[0] == 'S' && !line[1])
+    {
+        transfer_loaded_start();
+        return;
+    }
+    if (line[0] == 'S' && line[1] == '1' && !line[2])
+    {
+        transfer_loaded_return();
+        return;
+    }
+    if (line[0] == 'S' && line[1] == '2' && !line[2])
+    {
+        transfer_loaded_finish();
         return;
     }
     if (line[0] == 'J' && !line[1])
@@ -2046,7 +2310,7 @@ static void process(const char *line)
     }
     if (line[0] == 'C' && !line[1])
     {
-        adaptive_grip();
+        adaptive_grip(0);
         return;
     }
     if (line[0] == 'c' && line[1] == '8' && line[2] == '0' && line[3] == '0' && !line[4])
@@ -2100,6 +2364,7 @@ static void process(const char *line)
     }
     PRINTF("r read | d diagnostics | V last descent trace | L load new s0/rest s3 (no motion) | U/D/v disabled pending new lift route | h hold | j ID signed-counts | m d11 d12 d13 d1 d2 | s0..s3 save | g0..g3 go | o open | c fixed close | C adaptive close | c800 capture grip | ct measure close\r\n");
     PRINTF("T: rest to corrected tabletop. E: empty +90-count extension probe. F: confirm clear extension. Y: confirm centered ring. N: one grip/lift/return trial (jaw stays closed). B: confirm ring rests on board and open. A: repeat continuously.\r\n");
+    PRINTF("Z+ / Z-: empty lift then rotate base 10 degrees. Z0: return from raised probe. ZB: lower at right spot. ZV: confirm clear spot and return empty. S: loaded transfer to right. S1: confirm right support, regrip and return. S2: confirm original support and release. A then repeats full transfer.\r\n");
     PRINTF("J: stage ID 12 P=1800 at supported tabletop with empty jaws; I: restore P=2240. Test an empty E after either change.\r\n");
     PRINTF("During motion: send x or ASCII Ctrl+C (ETX) to latch safe stop. K clears a healthy stop; no automatic replay.\r\n");
     PRINTF("t runs the supported empty-jaw shoulder gain test.\r\n");

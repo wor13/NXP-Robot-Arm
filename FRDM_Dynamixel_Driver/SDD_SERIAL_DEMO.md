@@ -4,13 +4,15 @@ Build option: `PLEXUS_ARM_D1=ON`. The FRDM firmware holds the saved motor settin
 
 ## Startup
 
-Place the empty arm at a mechanically supported, clear pose before applying motor power. On a torque-off boot the firmware verifies all six motors, configures position P gains `1600, 1800, 1600, 2200, 1000, 1000` for IDs `11, 12, 13, 1, 2, 3`, sets Goal PWM `885`, enables holding torque at the current encoder readings, and loads the saved rest and corrected tabletop poses. It automatically returns to rest from the recorded rest or two rehearsed empty starting neighborhoods. From other poses it holds where it is and reports that it has no verified path to rest. A reset while motors are already torque-on preserves their goals and settings.
+Place the empty arm at a mechanically supported, clear pose before applying motor power or pressing RESET. On a torque-off boot the firmware verifies all six motors, configures position P gains `1600, 1800, 1600, 2200, 1000, 1000` for IDs `11, 12, 13, 1, 2, 3`, sets Goal PWM `885`, enables holding torque at the current encoder readings, and loads the saved rest and corrected tabletop poses. It then commands the saved rest from the current encoder pose, without a start-position window. On a reset with all motors already torque-on, it first reholds the measured arm positions, keeps the existing gains and PWM settings, then commands rest. A loaded jaw or mixed torque state blocks the automatic return. Motor limits, following error, stalls, timeouts, and hardware faults still stop the motion. An open workspace does not rule out arm self-contact or a joint stop; observe the first return from each new start shape. Send `x` to stop motion.
 
 If the FRDM USB starts before motor power, the controller retries initial setup every three seconds while it has no motor hold. Keep the arm supported and clear during this interval. Once it has established holding torque, a later motor bus fault latches a stop rather than silently retrying motion.
 
 The saved rest arm counts are `2085, 750, 3096, 2458, 2101`. The corrected tabletop arm counts are `2059, 2390, 2318, 1326, 2049`. These are encoder positions; the controller has no sensor that measures ring height or table contact. A live motor timeout, fault, or lost torque prevents automatic motion.
 
 Wait for `AUTO START READY` and send `r` to confirm all motors report torque `1` and error `0`. If the jaws are closed and empty, send `o` to open them. Keep the tabletop route clear.
+
+On Dec 2, the reset-to-rest build was flashed. The subsequent `r` readback showed arm IDs `11/12/13/1/2` at `2083/746/3108/2467/2102`, against saved rest goals `2085/750/3096/2458/2101`; all six motors had torque on and hardware error zero. This verifies the flashed board reached rest. A reset from every possible arm shape has not been physically verified.
 
 ## Serial sequence
 
@@ -23,13 +25,24 @@ Wait for `AUTO START READY` and send `r` to confirm all motors report torque `1`
 | `Y` | Confirm from your own view that the ring is between the open pads, the pads are clear of the board, and the upward route is clear. |
 | `N` | One adaptive grip, partial lift, and return. The jaw **stays closed** at the bottom. This is the first loaded return check. |
 | `B` | Only after visually confirming the ring fully rests on the board, open the jaws and mark this return route verified for the current FRDM session. |
-| `A` | Repeat grip, partial lift, return, and release continuously from the open-jaw tabletop pose. |
+| `A` | Repeat the verified tabletop lift cycle. After a successful `S`/`S1`/`S2` transfer trial, repeat the right-and-back transfer cycle instead. |
+| `Z+` or `Z-` | With empty open jaws at tabletop, lift and rotate base ID 11 by 114 counts (about 10°). Test which sign moves physically right. The arm pauses raised. |
+| `Z0` | Return from the raised empty rotated pose if the direction is wrong. |
+| `ZB` | After confirming the raised rotation went right, lower empty jaws at the destination spot. |
+| `ZV` | After checking the empty pads clear the board at the right spot, lift, rotate back, and lower at the original tabletop spot. This marks the empty route verified for this session. |
+| `S` | After `Y`, grip the ring, lift, rotate right, and lower while keeping the jaws closed. Stop for a visual support check. |
+| `S1` | Only after confirming the ring fully rests at the right spot, open, regrip, lift, rotate back, and lower with jaws still closed. |
+| `S2` | Only after confirming the ring fully rests at the original spot, open the jaws and mark the loaded transfer verified. Then `A` repeats the full right-and-back cycle. |
 | `x` | Stop during any motion. Send `x` from Serial Monitor, with Enter if idle. Healthy arm motors hold current positions; the jaw keeps its holding goal. |
 | `K` | Clear a latched stop after inspection and a healthy motor readback. It never resumes a cycle automatically. |
 | `J` | At supported tabletop with empty, open jaws, set ID 12 P gain to `1800` for a shake check. |
 | `I` | At the same pose, restore the earlier ID 12 P gain of `2240`. |
 
-The tested lift checkpoint is arm counts `2059, 2210, 2318, 1506, 2049`, previously observed with a larger ring about 30–60 mm above the board. The proposed higher checkpoint is `2059, 2120, 2318, 1596, 2049`. The 90-count extension is an estimate from the rough visual height range; measure the actual height before calling it 20 mm higher. The right-side transfer is not in this firmware yet.
+The tested lift checkpoint is arm counts `2059, 2210, 2318, 1506, 2049`, previously observed with a larger ring about 30–60 mm above the board. The proposed higher checkpoint is `2059, 2120, 2318, 1596, 2049`. The 90-count extension is an estimate from the rough visual height range; measure the actual height before calling it 20 mm higher. The new right-side route rotates only the base at the raised checkpoint; it is an arc, not Cartesian translation. At the right spot it uses the original tabletop joint angles and assumes the board surface has the same height. The right-side route has not yet been physically rehearsed.
+
+For a rightward transfer after a reset, with the ring resting at the original spot and jaws empty/open, send `Z+` and inspect the raised direction. `Z+` captures the measured starting encoders, which become the return and right-side lowering reference for this session. If it moved left, send `Z0`, then `Z-`. Once the raised jaws moved right, send `ZB` and inspect the pad clearance and destination. Send `ZV` only if the destination is suitable; it returns empty to the original spot. Center the ring, send `Y`, then `S`. Confirm right-side board support before `S1`; confirm original-side board support before `S2`. Only then send `A` for continuous right-and-back cycles. To use the higher checkpoint, run an empty `E`/`F` first. During automatic cycles, the controller checks motor and jaw feedback but has no sensor proving that the ring is supported before each release. Keep the demo observed and send `x` to stop; after any stop, re-establish the route and loaded trial before repeating.
+
+Dec 2 status: the transfer code was built and flashed, but the rightward path was **not** exercised. The user paused that route. On the flashed board, a reset from tabletop stopped when ID 12 lagged its rest command; all motors retained torque and reported hardware error zero. After a healthy `K`, a small `g0` tabletop correction timed out with ID 12 about 15 counts off its saved arrival reference. A 10-count upward ID 12 jog produced no encoder movement; its final readback was position `2413`, goal `2401`, PWM `-169` of `885`, temperature `38 °C`. The jaws were opened to raw `1212`. No loaded transfer or repeat was run. Resolve the shoulder lift and verify the empty right destination before using `Z`, `S`, or transfer repetition.
 
 The demo lift now writes the final shoulder and wrist goals once in a synchronized packet and lets each motor generate a continuous velocity profile. Feedback continues throughout the move and still latches a stop on a motor fault, stalled encoder, excess trajectory error, temperature guard, or `x`. The grip, lift, descent, and release remain distinct actions.
 
