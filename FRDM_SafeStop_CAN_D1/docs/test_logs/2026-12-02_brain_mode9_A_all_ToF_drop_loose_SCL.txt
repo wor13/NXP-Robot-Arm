@@ -1,0 +1,100 @@
+S t=68616 CLEAR  ToF-F=78mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=674 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=69116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=679 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=69616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=684 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=70116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=689 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=70616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=694 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=71116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=699 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=71616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=704 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=72116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=709 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=72616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=714 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=73116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=719 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=73616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=724 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=74116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=729 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=74616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=734 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=75116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=739 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=75616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=744 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=76116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=749 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=76616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=754 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=77116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=759 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=77616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=764 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=78116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=769 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=78616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=774 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=79116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=779 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=79616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=784 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=80116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=789 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=80616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=794 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=81116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=799 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=81616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=804 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=82116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=809 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=82616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=814 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=83116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=819 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=83616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=824 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=84116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=829 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=84616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=834 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=85116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=839 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=85616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=844 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=86116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=849 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=86616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=854 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=87116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=859 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=87616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=864 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=88116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=869 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=88616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=874 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=89116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=879 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=89616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=884 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=90116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=889 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=90616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=894 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=91116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=899 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=91616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=904 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=92116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=909 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=92616 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=914 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=93116 FREEZE ToF-F=DEAD ToF-L=DEAD ToF-R=DEAD US-L=far US-R=far  <- ToF side-right not answering
+C sent=1 not-acked=919 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1

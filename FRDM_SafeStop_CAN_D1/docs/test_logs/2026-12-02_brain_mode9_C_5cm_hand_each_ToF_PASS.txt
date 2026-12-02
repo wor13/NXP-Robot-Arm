@@ -1,0 +1,172 @@
+==== Step 1: DYNAMIXEL driver vs fake servo (TEST_MODE 9) ====
+core clock 150000000 Hz, FC1 clk 12000000 Hz, FC2 clk 12000000 Hz
+fake servo UART init: ok, driver UART init: ok
+BRAIN board: ToF Safe Stop flag over CAN-FD, ID 0x 20 every 100 ms.
+[CAN] CAN0 clock = 50000000 Hz (expect 50000000), 500000 bit/s, FD frames, no bit-rate switch
+[CAN] started, listening for ID 0x 21
+[TOF] forward: ok, address 0x30
+[TOF] side-left: ok, address 0x31
+[TOF] side-right: ok, address 0x32
+[US ] left  TRIG J2-2  ECHO J1-10 (used)
+[US ] right TRIG J1-16 ECHO J1-8  (used)
+>>> t=267 sent flag CLEAR
+S t=500 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=2 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=1000 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=7 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=1502 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=12 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=2002 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=17 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=2503 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=22 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=3003 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=26 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=3505 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=31 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=4006 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=36 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=4507 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=41 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=5008 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=46 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=5508 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=51 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=6009 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=56 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=6509 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=61 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=7010 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=66 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=7510 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=71 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=8011 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=76 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=8514 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=81 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=9014 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=86 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=9514 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=91 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=10014 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=96 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=10514 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=100 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=11014 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=105 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=11514 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=110 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=12014 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=115 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=12517 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=120 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=13017 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=125 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=13517 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=130 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=14019 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=135 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=14519 CLEAR  ToF-F=far ToF-L=89mm ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=140 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=15019 FREEZE ToF-F=far ToF-L=75mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 75 mm
+C sent=1 not-acked=145 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=15524 FREEZE ToF-F=far ToF-L=76mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 76 mm
+C sent=1 not-acked=150 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=16024 FREEZE ToF-F=far ToF-L=79mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 79 mm
+C sent=1 not-acked=155 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=16524 FREEZE ToF-F=far ToF-L=81mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 81 mm
+C sent=1 not-acked=160 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=17026 FREEZE ToF-F=far ToF-L=80mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 80 mm
+C sent=1 not-acked=165 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=17526 FREEZE ToF-F=far ToF-L=79mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 79 mm
+C sent=1 not-acked=170 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=18027 FREEZE ToF-F=far ToF-L=82mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 82 mm
+C sent=1 not-acked=175 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=18530 FREEZE ToF-F=far ToF-L=86mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 86 mm
+C sent=1 not-acked=180 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=19031 FREEZE ToF-F=far ToF-L=93mm! ToF-R=far US-L=far US-R=far  <- ToF side-left 93 mm
+C sent=1 not-acked=185 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=19531 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=190 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=20031 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=195 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=20533 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=200 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=21033 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=205 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=21533 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=210 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=22033 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=214 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=22533 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=219 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=23033 CLEAR  ToF-F=68mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=224 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=23533 CLEAR  ToF-F=66mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=229 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=24035 CLEAR  ToF-F=68mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=234 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=24535 CLEAR  ToF-F=68mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=239 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=25035 CLEAR  ToF-F=69mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=244 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=25539 CLEAR  ToF-F=70mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=249 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=26041 CLEAR  ToF-F=69mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=254 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=26544 CLEAR  ToF-F=68mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=259 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=27044 CLEAR  ToF-F=73mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=264 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=27547 CLEAR  ToF-F=80mm ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=269 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=28049 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=274 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=28551 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=279 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=29053 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=284 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=29554 CLEAR  ToF-F=far ToF-L=90mm ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=289 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=30054 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=294 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=30554 FREEZE ToF-F=far ToF-L=far ToF-R=65mm! US-L=far US-R=far  <- ToF side-right 65 mm
+C sent=1 not-acked=299 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=31055 FREEZE ToF-F=far ToF-L=far ToF-R=62mm! US-L=far US-R=far  <- ToF side-right 62 mm
+C sent=1 not-acked=304 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=31557 FREEZE ToF-F=far ToF-L=far ToF-R=66mm! US-L=far US-R=far  <- ToF side-right 66 mm
+C sent=1 not-acked=309 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=32060 FREEZE ToF-F=far ToF-L=far ToF-R=70mm! US-L=far US-R=far  <- ToF side-right 70 mm
+C sent=1 not-acked=314 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=32560 FREEZE ToF-F=far ToF-L=far ToF-R=66mm! US-L=far US-R=far  <- ToF side-right 66 mm
+C sent=1 not-acked=319 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=33060 FREEZE ToF-F=far ToF-L=far ToF-R=63mm! US-L=far US-R=far  <- ToF side-right 63 mm
+C sent=1 not-acked=323 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=33560 FREEZE ToF-F=far ToF-L=far ToF-R=67mm! US-L=far US-R=far  <- ToF side-right 67 mm
+C sent=1 not-acked=328 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=34061 FREEZE ToF-F=far ToF-L=far ToF-R=71mm! US-L=far US-R=far  <- ToF side-right 71 mm
+C sent=1 not-acked=333 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=34561 FREEZE ToF-F=far ToF-L=far ToF-R=72mm! US-L=far US-R=far  <- ToF side-right 72 mm
+C sent=1 not-acked=338 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=35061 FREEZE ToF-F=far ToF-L=far ToF-R=72mm! US-L=far US-R=far  <- ToF side-right 72 mm
+C sent=1 not-acked=343 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=35561 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=348 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=36061 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=353 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=36564 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=358 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=37064 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=363 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=37564 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=368 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=38065 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=373 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=38567 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=378 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=39069 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=383 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=39570 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=388 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
+S t=40071 CLEAR  ToF-F=far ToF-L=far ToF-R=far US-L=far US-R=far
+C sent=1 not-acked=393 motor=NONE freezes=0 rx=0 TEC=128 REC=0 state=1
