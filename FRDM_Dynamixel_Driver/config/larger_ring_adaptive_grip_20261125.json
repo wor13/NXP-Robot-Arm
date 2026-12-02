@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-25",
+  "controller": "FRDM-MCXN947 D1 console",
+  "tabletop_arm_goals_raw": [2075, 2407, 2295, 1373, 2026],
+  "jaw_motor_id": 3,
+  "ring": "Larger than the ring used for the earlier tabletop lift test",
+  "fixed_close_result": {
+    "command": "c",
+    "goal_raw": 910,
+    "observed_raw": 1046,
+    "current_ma": -570,
+    "outcome": "Arrival timeout; jaw opened to unload it"
+  },
+  "adaptive_close_result": {
+    "command": "C",
+    "holding_goal_raw": 1004,
+    "observed_raw": 1058,
+    "current_at_detection_ma": -125,
+    "later_holding_current_ma": -120,
+    "temperature_c": 23,
+    "torque_on": true,
+    "hardware_error": 0,
+    "operator_observation": "Both pads visibly gripping the larger ring, centered, no board contact"
+  },
+  "limit": "Static grasp only; loaded lift and slip resistance have not been tested for this ring"
+}

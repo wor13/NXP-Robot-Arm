@@ -1,0 +1,139 @@
+{
+  "recorded_at": "2026-11-11T15:50:50.9259368-06:00",
+  "source": "FRDM-MCXN947 COM3",
+  "name": "raised_tabletop_grasp",
+  "ids": [
+    11,
+    12,
+    13,
+    1,
+    2,
+    3
+  ],
+  "measured_counts": [
+    2062,
+    2402,
+    2199,
+    1411,
+    2045,
+    976
+  ],
+  "goal_counts": [
+    2063,
+    2386,
+    2193,
+    1403,
+    2045,
+    910
+  ],
+  "jaw_current_ma": -41,
+  "ring_contact": "operator confirmed",
+  "lift_verified": false,
+  "lift_test": {
+    "measured_counts": [
+      2062,
+      2402,
+      2200,
+      1419,
+      2045,
+      976
+    ],
+    "result": "arrival_timeout",
+    "jaw_current_ma": -41,
+    "requested_vertical_mm": 5
+  },
+  "lift_retry": {
+    "recorded_at": "2026-11-11T15:57:35.4829292-06:00",
+    "requested_vertical_mm": 5,
+    "operator_observation": "ring visibly cleared tabletop",
+    "controller_state": "still waiting at last serial observation",
+    "shoulder_expected_counts": 2383,
+    "shoulder_last_reported_counts": 2402,
+    "wrist_expected_counts": 1432,
+    "wrist_last_reported_counts": 1419,
+    "jaw_goal_counts": 910,
+    "retention_duration_seconds": null
+  },
+  "lift_50mm_attempt": {
+    "recorded_at": "2026-11-11T16:24:11.869246-06:00",
+    "requested_vertical_mm": 50,
+    "commanded_stage_mm": 5,
+    "operator_grip_confirmed": true,
+    "start_counts": [
+      2062,
+      2401,
+      2202,
+      1410,
+      2045,
+      977
+    ],
+    "final_counts": [
+      2062,
+      2394,
+      2202,
+      1420,
+      2045,
+      977
+    ],
+    "jaw_goal_counts": 910,
+    "jaw_current_ma": -29,
+    "shoulder_pwm_cap": 350,
+    "result": "first stage stopped progressing at the shoulder PWM cap",
+    "lift_height_verified": false
+  },
+  "lift_50mm_retry": {
+    "recorded_at": "2026-11-11T16:34:20.8889587-06:00",
+    "requested_vertical_mm": 50,
+    "operator_grip_confirmed": true,
+    "start_counts": [
+      2063,
+      2398,
+      2200,
+      1410,
+      2045,
+      976
+    ],
+    "last_complete_counts": [
+      2063,
+      2265,
+      2223,
+      1525,
+      2045,
+      976
+    ],
+    "last_complete_model_rise_mm": 37.7,
+    "jaw_goal_counts": 910,
+    "jaw_current_ma": -29,
+    "shoulder_p_gain": 8000,
+    "shoulder_pwm_cap": 450,
+    "result": "stopped after SERVO_ERROR on shoulder ID 12",
+    "lift_height_verified": false
+  },
+  "tabletop_grip_p4000_pwm400": {
+    "recorded_at": "2026-11-11T16:57:08.4288931-06:00",
+    "shoulder_p_gain": 4000,
+    "shoulder_pwm_cap": 400,
+    "shoulder_temp_c": 51,
+    "measured_counts": [
+      2061,
+      2401,
+      2202,
+      1416,
+      2050,
+      976
+    ],
+    "goal_counts": [
+      2064,
+      2394,
+      2177,
+      1408,
+      2050,
+      910
+    ],
+    "jaw_current_ma": -44,
+    "initial_close_status": "BAD_REPLY",
+    "close_retry": "jaw settled",
+    "operator_grip_confirmed": false,
+    "lift_tested": false
+  }
+}

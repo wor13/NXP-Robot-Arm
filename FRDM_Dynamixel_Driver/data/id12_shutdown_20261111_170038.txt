@@ -1,0 +1,5 @@
+2026-11-11T17:00:38.1081198-06:00
+f
+ID 12 hardware_error=32 status=128 shutdown_mask=52 torque=0
+ID 12 voltage_tenths=117 temperature_C=48
+ID 12 temperature_limit_C=72

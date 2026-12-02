@@ -1,0 +1,49 @@
+{
+  "name": "verified_tabletop_ring_lift",
+  "date": "2026-11-12",
+  "board": "FRDM-MCXN947",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "arm_pose_ids": [11, 12, 13, 1, 2],
+  "units": "Dynamixel encoder counts",
+  "poses": {
+    "s0_tabletop": {
+      "goal": [2075, 2407, 2295, 1373, 2026],
+      "measured_when_taught": [2074, 2409, 2296, 1375, 2027],
+      "description": "Open pads centered on ring and clear of board; operator verified"
+    },
+    "s1_intermediate": {
+      "goal": [2075, 2297, 2295, 1483, 2026],
+      "measured_when_taught": [2074, 2301, 2298, 1485, 2026],
+      "description": "Operator estimated approximately 15 mm above starting height"
+    },
+    "s2_top": {
+      "goal": [2075, 2117, 2295, 1663, 2026],
+      "measured_when_taught": [2074, 2120, 2300, 1665, 2026],
+      "description": "Operator estimated approximately 100 mm above starting height"
+    }
+  },
+  "jaw": {
+    "motor_id": 3,
+    "open_goal": 1212,
+    "grip_goal": 910,
+    "grip_encoder_at_tabletop": "about 954 to 958 during ten-cycle run",
+    "grip_current_ma_at_top": [-236, -220]
+  },
+  "tested_motor_settings": {
+    "operating_mode": 3,
+    "position_p_gain_by_id": {"11": 3200, "12": 8000, "13": 3200, "1": 3000, "2": 2000, "3": 2000},
+    "id12_goal_pwm": 700,
+    "hardware_pwm_limit_observed": 885,
+    "profile_velocity": 12,
+    "profile_acceleration": 5
+  },
+  "verification": {
+    "operator_report": "All ten ring lift and return tests successful; ring secure near 100 mm",
+    "cycle_count": 10,
+    "cycle_log": "repeat_lift_20261112_195300.jsonl",
+    "shoulder_temperature_c_range": [45, 46],
+    "jaw_temperature_c_range": [43, 44],
+    "last_state": "At s0 with jaws open and torque on",
+    "limits": "Height was visually estimated. No external position, force, or slip sensor verified the path."
+  }
+}

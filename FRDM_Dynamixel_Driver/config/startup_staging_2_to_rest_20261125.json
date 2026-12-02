@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-25",
+  "controller": "FRDM-MCXN947 D1 console",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "start_arm_raw": [2073, 747, 3167, 2927, 2053],
+  "start_jaw_raw": 973,
+  "rest_arm_goal_raw": [2085, 750, 3096, 2458, 2101],
+  "rest_arm_observed_raw": [2082, 747, 3108, 2467, 2102],
+  "jaw_raw_after_move": 973,
+  "position_p_gain": [1600, 2240, 1600, 2200, 1000, 1000],
+  "goal_pwm": [885, 885, 885, 885, 885, 885],
+  "outcome": "One guarded g3 move completed from supported, empty start. All motors torque on and error free. Operator confirmed the intended resting shape was stable and clear.",
+  "limits": "Only this start neighborhood and the earlier rehearsed staging/rest neighborhoods are eligible for automatic travel. An arbitrary pose has no verified collision-free return."
+}

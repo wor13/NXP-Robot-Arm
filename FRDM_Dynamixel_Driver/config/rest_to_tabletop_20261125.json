@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-25",
+  "controller": "FRDM-MCXN947 D1 console",
+  "command": "T",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "start_rest_goal_raw": [2085, 750, 3096, 2458, 2101],
+  "tabletop_goal_raw": [2075, 2407, 2295, 1373, 2026],
+  "tabletop_observed_raw": [2079, 2409, 2301, 1374, 2029, 1213],
+  "jaw_open_goal_raw": 1212,
+  "hardware_error": [0, 0, 0, 0, 0, 0],
+  "torque_on": [true, true, true, true, true, true],
+  "operator_observation": "Open pads over intended tabletop pickup spot, clear of board and ring; no collision or cable snag during the continuous move.",
+  "verification": "One empty physical rehearsal. Ring pickup, loaded return, and repeatability were not tested in this run."
+}

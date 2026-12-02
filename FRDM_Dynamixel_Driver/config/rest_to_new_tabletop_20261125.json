@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-25",
+  "controller": "FRDM-MCXN947 D1 console",
+  "command": "T",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "start": "Supported empty rest, with the jaw open and a small tested ID 13/ID 1 clearance adjustment",
+  "tabletop_goal_raw": [2059, 2390, 2318, 1326, 2049],
+  "tabletop_observed_raw": [2062, 2394, 2323, 1332, 2050, 1237],
+  "position_p_gain": [1600, 2240, 1600, 2200, 1000, 1000],
+  "goal_pwm": [885, 885, 885, 885, 885, 885],
+  "torque_on": [true, true, true, true, true, true],
+  "hardware_error": [0, 0, 0, 0, 0, 0],
+  "operator_observation": "Open pads centered on the larger ring, level, raised enough to clear the tabletop; no collision or cable snag during the route.",
+  "empty_lift_probe": {
+    "start_goal_raw": [2059, 2390, 2318, 1326, 2049],
+    "lift_delta_raw": [0, -30, 0, 30, 0],
+    "lift_goal_raw": [2059, 2360, 2318, 1356, 2049],
+    "lift_observed_raw": [2062, 2375, 2324, 1359, 2050],
+    "return_observed_raw": [2062, 2395, 2323, 1330, 2049],
+    "operator_observation": "Empty pads rose, stayed level and board-clear; returned to the corrected tabletop pose without contact."
+  },
+  "limits": "One empty rest-to-tabletop traversal and one 30-count empty lift/return. The earlier attempt at ID 1 P=1000 safe-stopped near rest. An initial unpaced 30-count serial command was lost mid-line and required an FRDM reset; no motor goals changed. Paced serial characters then completed the test. A loaded lift and return from this corrected pregrip have not been taught."
+}

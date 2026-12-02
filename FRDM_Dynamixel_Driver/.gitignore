@@ -1,0 +1,8 @@
+/debug/
+/release/
+/d1/
+/cg/
+/mcux_include.json
+*.elf
+*.bin
+*.hex

@@ -29,6 +29,13 @@
 #define FAKE_UART_CLK_HZ   CLOCK_GetLPFlexCommClkFreq(1u)
 #define FAKE_TX_FIFO_SIZE  8u /* FSL_FEATURE_LPUART_FIFO_SIZEn = 8 for this chip */
 
+/* STEP 2 (bus test) change 1: wait a little before answering, like a real
+ * servo's Return Delay Time (a real one waits 500 us by default).
+ * Why: on the breadboard bus the driver's TX_EN must drop BEFORE the reply
+ * starts, or the first bits of the reply are lost in the switched-off buffer.
+ * 20 us is plenty (the driver drops TX_EN about 1 us after its last stop bit). */
+#define FAKE_RETURN_DELAY_US 20u
+
 /* A pretend control table, 256 bytes is enough for the addresses we use. */
 static uint8_t s_table[256];
 static uint8_t s_id;
@@ -52,6 +59,7 @@ static void start_reply(uint8_t error, const uint8_t *params, uint16_t n)
     {
         return;
     }
+    SDK_DelayAtLeastUs(FAKE_RETURN_DELAY_US, SystemCoreClock); /* step 2 change 1 */
     s_tx_idx = 0;
     s_tx_len = len;
     LPUART_EnableInterrupts(FAKE_UART, (uint32_t)kLPUART_TxDataRegEmptyInterruptEnable);
@@ -62,6 +70,16 @@ static void handle_packet(const dxl_packet_t *pkt)
 {
     s_packets_seen++;
     if (s_silent)
+    {
+        return;
+    }
+
+    /* STEP 2 (bus test) change 2: ignore status packets (replies).
+     * On the one-wire bus the fake servo hears its OWN reply (its receive
+     * buffer is always on). Without this line it would answer its own reply
+     * with an "instruction error", hear that, answer again... forever.
+     * Real servos also ignore status packets. */
+    if (pkt->instr == DXL_INST_STATUS)
     {
         return;
     }

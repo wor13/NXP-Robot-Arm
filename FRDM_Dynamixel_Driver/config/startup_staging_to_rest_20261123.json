@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-23",
+  "controller": "FRDM-MCXN947 D1 console",
+  "description": "Empty, mechanically supported staging-to-rest joint interpolation with operator-confirmed clear swept path",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "staging_raw": [2030, 748, 3170, 2941, 2027, 1153],
+  "rest_goal_raw": [2085, 750, 3096, 2458, 2101, 1153],
+  "rest_observed_raw": [2083, 748, 3110, 2479, 2102, 1153],
+  "position_p_gain": [1600, 2240, 1600, 1000, 1000, 1000],
+  "goal_pwm_during_test": [700, 700, 700, 700, 700, 700],
+  "outcome": "Operator confirmed correct physical resting shape and no contact. Firmware arrival check timed out on IDs 13 and 1 and latched safe stop; motors were reheld at observed positions. This was one empty trial, not a validated general route.",
+  "planned_goal_pwm": [885, 885, 885, 885, 885, 885]
+}

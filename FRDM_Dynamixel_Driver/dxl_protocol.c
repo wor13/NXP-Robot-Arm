@@ -212,6 +212,19 @@ dxl_parse_result_t dxl_parser_feed(dxl_parser_t *p, uint8_t byte, dxl_packet_t *
         return DXL_PARSE_CRC_ERROR;
     }
 
+    /* Remove stuffed bytes from the instruction through the last parameter.
+     * The CRC above must be computed over the original wire packet. */
+    uint16_t body_end = 7u;
+    for (uint16_t i = 7u; i < n_before_crc; ++i)
+    {
+        p->buf[body_end++] = p->buf[i];
+        if (i >= 9u && i + 1u < n_before_crc && p->buf[i + 1u] == 0xFDu &&
+            p->buf[body_end - 3u] == 0xFFu && p->buf[body_end - 2u] == 0xFFu &&
+            p->buf[body_end - 1u] == 0xFDu)
+            ++i;
+    }
+    p->length = (uint16_t)(body_end - 7u + 2u);
+
     /* ---- unpack ---- */
     out->id    = p->buf[4];
     out->instr = p->buf[7];

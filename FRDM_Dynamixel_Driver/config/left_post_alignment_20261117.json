@@ -1,0 +1,19 @@
+{
+  "name": "left_post_above_single_ring",
+  "recorded_at_local_date": "2026-11-17",
+  "source": "FRDM-MCXN947 COM3 read-only encoder report",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "measured_counts": [2233, 2234, 2370, 1522, 2070, 1077],
+  "goal_counts_reported": [2233, 2234, 2370, 1522, 2070, 1077],
+  "torque_enabled": false,
+  "jaw_current_ma": 0,
+  "operator_observation": "One ring on the left post. Empty jaw pads positioned just above the ring, centered, clear of post and board, with the arm physically supported.",
+  "status": "Torque-off alignment observation only; not the current holding pose or a proven IK trajectory",
+  "torque_on_attempt": {
+    "result": "Arm IDs 11, 12, 13, 1, and 2 holding; ID 3 remained torque off after its staged goal changed",
+    "reported_arm_counts_after": [2231, 2183, 2398, 1618, 2072],
+    "reported_jaw_count_after": 1099,
+    "warning": "The arm shifted during torque-on. Reconfirm physical centering and levelness before any post motion."
+  },
+  "note": "Mode 3 encoder readings and physical pose can change at torque-on; the pre-hold alignment cannot be used as an IK start without re-teaching."
+}

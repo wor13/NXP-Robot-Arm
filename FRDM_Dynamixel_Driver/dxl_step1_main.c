@@ -10,13 +10,28 @@
  *   J1-4  (driver TX, P4_2)   ->  J2-6  (fake servo RX, P0_27)
  *   J2-10 (fake servo TX, P0_26) -> J1-2 (driver RX, P4_3)
  *
+ * STEP 2 (breadboard bus) version, 11/05. Same files as step1_dxl except:
+ *   - TEST_MODE 2 now also holds TX_EN HIGH, so the flood reaches the bus.
+ *   - TEST_MODE 3 is new: talk to REAL servos, read only (nothing is written,
+ *     so no joint can move). Set REAL_IDS to the servos on the bus.
+ *   - fake_servo.c: 20 us reply delay + ignores status packets (needed on a
+ *     one-wire bus, see the comments there).
+ *
  * Pick what the program does with TEST_MODE:
  *   0 = self-test (part A, no wires needed) + live tests (part B) + 10 Hz status lines
  *   1 = TX_EN check: J1-6 high 5 s, low 5 s, repeat   (multimeter on J1-6)
- *   2 = "multimeter as oscilloscope": driver TX sends one byte value nonstop
- *       (multimeter on J1-4, see the guide for the expected voltages)
+ *   2 = flood: TX_EN held HIGH and driver TX sends one byte value nonstop
+ *       (0x55 = a clean 500 kHz square wave on J1-4 and on the bus)
+ *   3 = REAL servos, read only: ping each ID in REAL_IDS, then 1000 reads of
+ *       the first one, then a 1 Hz status line with every ID's position
+ *   4 = FIRST MOVE: MOVE_ID out by MOVE_DELTA and back 3 times, slowly, then torque off
  */
-#define TEST_MODE  0
+#define TEST_MODE  4
+#define REAL_IDS   {11u, 12u, 13u, 1u, 2u, 3u} /* stage 5: {11u}   whole arm: {11u, 12u, 13u, 1u, 2u, 3u} */
+#define MOVE_ID       11u  /* TEST_MODE 4: joint to move (11 = base, turns sideways) */
+#define MOVE_DELTA    200u /* TEST_MODE 4: how far, in counts (4096 = 1 turn, so 200 = ~18 deg) */
+#define MOVE_VELOCITY 20u  /* TEST_MODE 4: x 0.229 rev/min = ~4.6 rpm, slow */
+#define DXL_ADDR_PROFILE_VELOCITY 112u /* 4 bytes, X-series table; check vs xl430 PDF */
 #define FLOOD_BYTE 0x55u /* used by TEST_MODE 2: try 0x00, 0x55, 0xFF */
 
 #include <string.h>
@@ -257,7 +272,13 @@ int main(void)
     PRINTF("core clock %u Hz, FC1 clk %u Hz, FC2 clk %u Hz\r\n", SystemCoreClock, CLOCK_GetLPFlexCommClkFreq(1u),
            CLOCK_GetLPFlexCommClkFreq(2u));
 
+#if TEST_MODE >= 3
+    /* Real servos only: the fake servo must stay OFF, or it would answer as
+     * ID 1 too and collide with the real wrist servo (ID 1). */
+    bool ok_fake = true;
+#else
     bool ok_fake = fake_servo_init(SERVO_ID, BUS_BAUD);
+#endif
     bool ok_port = dxl_port_init(BUS_BAUD);
     dxl_init();
     PRINTF("fake servo UART init: %s, driver UART init: %s\r\n", ok_fake ? "ok" : "FAILED", ok_port ? "ok" : "FAILED");
@@ -284,9 +305,132 @@ int main(void)
     PRINTF("Flood test: sending 0x%02X nonstop on J1-4. Read the DC voltage on J1-4.\r\n", FLOOD_BYTE);
     uint8_t blk[64];
     memset(blk, FLOOD_BYTE, sizeof(blk));
+    dxl_port_force_tx_en(true); /* step 2: switch the TX buffer on so the bytes reach the bus */
     while (1)
     {
         (void)LPUART_WriteBlocking(LPUART2, blk, sizeof(blk));
+    }
+#elif TEST_MODE == 3
+    /* REAL servos, READ ONLY. Nothing below writes to a servo, so Torque
+     * Enable stays at its power-up value 0 (xl430 doc, Control Table address 64)
+     * and no joint can move. You CAN turn a joint by hand and watch the
+     * position number change. */
+    static const uint8_t ids[] = REAL_IDS;
+    const uint32_t n_ids       = (uint32_t)sizeof(ids);
+    const dxl_stats_t *st      = dxl_get_stats();
+
+    PRINTF("Real-servo test, READ ONLY, %u ID(s) at %u bps\r\n", n_ids, BUS_BAUD);
+    for (uint32_t k = 0; k < n_ids; k++)
+    {
+        uint16_t model = 0;
+        uint8_t fw     = 0;
+        dxl_result_t r = dxl_ping(ids[k], &model, &fw);
+        /* model: XL430-W250 = 1060, XL330-M288 = 1200 (ROBOTIS docs, Control Table address 0) */
+        PRINTF("  ping ID %u -> %s, model %u, fw %u, round trip %u us\r\n", (uint32_t)ids[k], dxl_result_str(r),
+               (uint32_t)model, (uint32_t)fw, st->last_rtt_us);
+        dxl_clear_bus_fault(); /* one missing ID shouldn't stop the others */
+    }
+
+    /* 1000 reads of the first ID: is the link reliable, and how fast? */
+    uint32_t v = 0, fails = 0, rtt_min = 0xFFFFFFFFu, rtt_max = 0, rtt_sum = 0;
+    for (uint32_t i = 0; i < 1000u; i++)
+    {
+        dxl_result_t r = dxl_read_u32(ids[0], DXL_ADDR_PRESENT_POSITION, &v);
+        if (r != DXL_OK)
+        {
+            fails++;
+            dxl_clear_bus_fault();
+            continue;
+        }
+        uint32_t t = st->last_rtt_us;
+        rtt_sum += t;
+        rtt_min = (t < rtt_min) ? t : rtt_min;
+        rtt_max = (t > rtt_max) ? t : rtt_max;
+    }
+    PRINTF("  ID %u, 1000 reads: %u failed, round trip min/avg/max = %u/%u/%u us, overruns %u\r\n",
+           (uint32_t)ids[0], fails, rtt_min, (1000u - fails) ? rtt_sum / (1000u - fails) : 0u, rtt_max,
+           dxl_port_overruns());
+
+    /* Then once a second: every ID's present position (0-4095 = one turn). */
+    uint32_t n = 0;
+    while (1)
+    {
+        PRINTF("P,%u", n++);
+        for (uint32_t k = 0; k < n_ids; k++)
+        {
+            dxl_result_t r = dxl_read_u32(ids[k], DXL_ADDR_PRESENT_POSITION, &v);
+            if (r == DXL_OK)
+            {
+                PRINTF(",ID%u=%u", (uint32_t)ids[k], v);
+            }
+            else
+            {
+                PRINTF(",ID%u=%s", (uint32_t)ids[k], dxl_result_str(r));
+                dxl_clear_bus_fault();
+            }
+        }
+        PRINTF("\r\n");
+        SDK_DelayAtLeastUs(1000000u, SystemCoreClock);
+    }
+#elif TEST_MODE == 4
+    /* FIRST MOVE TEST (11/10). One joint, small and slow, then torque off.
+     * ID 11 = base (joint 1) turns left/right, so gravity can't drop it when
+     * torque goes off at the end. Keep a hand near the 12 V plug anyway.
+     * Addresses: Torque Enable 64, Goal Position 116, Present Position 132,
+     * Return Delay 9 (dxl.h). Profile Velocity 112 = from the X-series
+     * control table (xl430 e-Manual), NOT yet checked against our PDF. */
+    const uint8_t id = MOVE_ID;
+    uint32_t p0 = 0, v = 0;
+    uint8_t rd = 0, on = 1u, off = 0u;
+
+    dxl_result_t r = dxl_ping(id, NULL, NULL);
+    PRINTF("Move test, ID %u: ping %s\r\n", (uint32_t)id, dxl_result_str(r));
+    r = dxl_read(id, DXL_ADDR_RETURN_DELAY_TIME, 1u, &rd);
+    PRINTF("  Return Delay Time = %u -> %u us (%s)\r\n", (uint32_t)rd, 2u * (uint32_t)rd, dxl_result_str(r));
+    r = dxl_read_u32(id, DXL_ADDR_PRESENT_POSITION, &p0);
+    PRINTF("  start position = %u (%s)\r\n", p0, dxl_result_str(r));
+    if (r != DXL_OK || p0 < MOVE_DELTA || p0 > 4095u - MOVE_DELTA)
+    {
+        PRINTF("Stopping: no reply, or joint too close to the end of its range.\r\n");
+        while (1)
+        {
+        }
+    }
+
+    /* 1) Slow speed. Without this the servo jumps to the goal at full speed. */
+    r = dxl_write_u32(id, DXL_ADDR_PROFILE_VELOCITY, MOVE_VELOCITY);
+    PRINTF("  profile velocity %u -> %s\r\n", MOVE_VELOCITY, dxl_result_str(r));
+    /* 2) Goal = where it is now, so turning torque on causes no jump. */
+    r = dxl_write_u32(id, DXL_ADDR_GOAL_POSITION, p0);
+    PRINTF("  goal = start -> %s\r\n", dxl_result_str(r));
+    /* 3) Torque on: the motor now holds the joint. */
+    r = dxl_write(id, DXL_ADDR_TORQUE_ENABLE, &on, 1u);
+    PRINTF("  TORQUE ON -> %s\r\n", dxl_result_str(r));
+
+    /* 4) Out by MOVE_DELTA and back, 3 times. Print position every 100 ms. */
+    for (uint32_t cycle = 0; cycle < 3u && r == DXL_OK; cycle++)
+    {
+        for (uint32_t leg = 0; leg < 2u; leg++)
+        {
+            uint32_t goal = (leg == 0u) ? (p0 + MOVE_DELTA) : p0;
+            r = dxl_write_u32(id, DXL_ADDR_GOAL_POSITION, goal);
+            PRINTF("  cycle %u: goal %u -> %s\r\n", cycle + 1u, goal, dxl_result_str(r));
+            for (uint32_t t = 0; t < 20u; t++) /* 2 s */
+            {
+                if (dxl_read_u32(id, DXL_ADDR_PRESENT_POSITION, &v) == DXL_OK)
+                {
+                    PRINTF("    t=%u ms pos=%u\r\n", t * 100u, v);
+                }
+                SDK_DelayAtLeastUs(100000u, SystemCoreClock);
+            }
+        }
+    }
+
+    /* 5) Torque off: the joint goes free again. */
+    r = dxl_write(id, DXL_ADDR_TORQUE_ENABLE, &off, 1u);
+    PRINTF("  TORQUE OFF -> %s\r\nMove test done.\r\n", dxl_result_str(r));
+    while (1)
+    {
     }
 #else
     part_a();

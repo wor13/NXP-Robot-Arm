@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-25",
+  "controller": "OpenRB-150 on COM7",
+  "method": "Two read-only diagnose snapshots; no motion sent",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "present_raw": [2059, 2390, 2318, 1326, 2049, 1238],
+  "holding_goal_raw": [2048, 2347, 2297, 1311, 2048, 1244],
+  "position_p_gain": [640, 640, 640, 400, 400, 400],
+  "torque_on": [true, true, true, true, true, true],
+  "hardware_error": [0, 0, 0, 0, 0, 0],
+  "physical_observation": "User confirmed this is the larger-ring tabletop pregrip: jaws raised just enough to grasp the ring without touching the table.",
+  "note": "The present encoders, not the lagging OpenRB holding goals, define the taught physical pose. Recheck after restoring FRDM gains. The older Nov 12 tabletop lift trajectory and Nov 25 initial tabletop pose do not validate a lift from this pose."
+}

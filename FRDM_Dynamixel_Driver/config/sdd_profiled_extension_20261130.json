@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-30",
+  "controller": "FRDM-MCXN947 SDD serial demo",
+  "bottom_arm_goal_raw": [2059, 2390, 2318, 1326, 2049],
+  "previous_lift_goal_raw": [2059, 2210, 2318, 1506, 2049],
+  "extended_lift_goal_raw": [2059, 2120, 2318, 1596, 2049],
+  "extension": {
+    "shoulder_id_12_extra_raw": -90,
+    "wrist_id_1_extra_raw": 90,
+    "height_mm": null,
+    "note": "The extension was requested as 20 mm higher, but physical height has not been measured. Do not treat 90 motor counts as a calibrated 20 mm."
+  },
+  "motion": {
+    "method": "One synchronized Goal Position write for the moving shoulder and wrist; each motor generates its own position profile",
+    "profile_velocity_raw": 3,
+    "profile_acceleration_raw": 1,
+    "operating_mode": 3,
+    "drive_mode": 0,
+    "monitoring": "Continuous encoder, position-trajectory, temperature, torque, hardware-error, and serial stop checks"
+  },
+  "empty_test": "Higher lift and return completed. Operator observed smooth, level, clear motion.",
+  "loaded_test": "Adaptive grip detected ring at raw 1055 and approximately -124 mA. Higher lift and return completed. Operator observed secure, smooth, level motion and confirmed ring fully supported on board before B opened jaw.",
+  "final_readback_raw": [2061, 2395, 2321, 1329, 2049, 1212],
+  "final_temperatures_c": [38, 41, 38, 23, 22, 25],
+  "final_torque_on": [true, true, true, true, true, true],
+  "final_hardware_error": [0, 0, 0, 0, 0, 0],
+  "repeat_command": "A",
+  "repeat_tested": false,
+  "note": "E empty probe and F physical confirmation select the higher endpoint in RAM. After a reset, repeat E/F, then Y/N/B before A."
+}

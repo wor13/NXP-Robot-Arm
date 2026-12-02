@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-25",
+  "controller": "FRDM-MCXN947 D1 console",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "bottom_arm_goal_raw": [2059, 2390, 2318, 1326, 2049],
+  "grip": {
+    "command": "C",
+    "contact_goal_raw": 1004,
+    "contact_actual_raw": 1059,
+    "contact_current_ma": -132,
+    "operator_confirmed": "Both pads gripped the larger ring cleanly with a clear upward path"
+  },
+  "loaded_lift_commands": [
+    "m 0 -30 0 30 0",
+    "m 0 -60 0 60 0",
+    "m 0 -90 0 90 0"
+  ],
+  "current_arm_goal_raw": [2059, 2210, 2318, 1506, 2049],
+  "current_observed_raw": [2062, 2226, 2326, 1509, 2050, 1055],
+  "current_jaw_goal_raw": 1004,
+  "current_jaw_current_ma": -107,
+  "current_temperature_c": [37, 42, 38, 22, 21, 24],
+  "operator_observation": "At this 180-count checkpoint, ring about 30–60 mm above the board, secure and level, board clear.",
+  "return_commands_from_this_checkpoint": [
+    "m 0 90 0 -90 0",
+    "m 0 90 0 -90 0"
+  ],
+  "limits": "This is a partially taught larger-ring lift, not a verified 100 mm lift or repeated cycle. Confirm the ring rests fully on the board before opening the jaw. Encoder counts are not measured millimeters."
+}

@@ -1,0 +1,16 @@
+{
+  "name": "left_post_pregrip_openrb",
+  "date": "2026-11-17",
+  "source": "OpenRB-150 bridge on COM7, two stationary read-only encoder snapshots",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "measured_raw": [2203, 2206, 2385, 1462, 2049, 1110],
+  "holding_goal_raw": [2211, 2192, 2357, 1414, 2048, 1110],
+  "motor_degrees": [193.623046875, 193.88671875, 209.619140625, 128.49609375, 180.087890625, 97.55859375],
+  "operating_mode": [3, 3, 3, 3, 3, 3],
+  "torque_enabled": [true, true, true, true, true, true],
+  "hardware_error": [0, 0, 0, 0, 0, 0],
+  "position_p_gain": [640, 640, 640, 400, 400, 400],
+  "operator_observation": "Ring centered between the jaws at the desired left-post pregrip alignment.",
+  "status": "Taught physical alignment; no movement sent. Replay and post-clearance path are not verified from this new pose.",
+  "replay_note": "Use measured_raw as the pose reference, not holding_goal_raw. IDs 13 and 1 were 28 and 48 counts from their holding goals, respectively, so exact free-space replay may differ under load."
+}

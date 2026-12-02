@@ -1,0 +1,57 @@
+{
+  "started_at": "2026-11-11T16:49:11.788504-06:00",
+  "p_gain": 1500,
+  "pwm_cap": 350,
+  "target_lift_mm": 2.5,
+  "requested_cycles": 5,
+  "cycles": [
+    {
+      "cycle": 1,
+      "settled": true,
+      "modeled_rise_mm": -0.34,
+      "shoulder_counts_up": 2,
+      "top_temp_c": 45,
+      "top_pwm": -350,
+      "top_raw": [
+        2062,
+        2404,
+        2202,
+        1416,
+        2046,
+        1213
+      ],
+      "return_temp_c": 45,
+      "return_pwm": -293,
+      "return_raw": [
+        2062,
+        2404,
+        2202,
+        1416,
+        2046,
+        1213
+      ],
+      "returned": true
+    }
+  ],
+  "baseline": {
+    "temp_c": 44,
+    "pwm": -317,
+    "raw": [
+      2062,
+      2406,
+      2201,
+      1411,
+      2046,
+      1213
+    ],
+    "goal": [
+      2064,
+      2378,
+      2177,
+      1408,
+      2050,
+      1212
+    ]
+  },
+  "stopped": "inadequate lift progress or return tracking"
+}

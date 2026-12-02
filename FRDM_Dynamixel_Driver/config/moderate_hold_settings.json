@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-30",
+  "controller": "FRDM-MCXN947 D1 console",
+  "command": "b",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "position_p_gain": [1600, 1800, 1600, 2200, 1000, 1000],
+  "basis": "ID 12 lowered from P=2240 to P=1800 after empty and loaded descents visibly shook less; IDs 11 and 13 at P=1600; ID 1 at P=2200 after an empty wrist move tracked without fault; IDs 2 and 3 at P=1000",
+  "goal_pwm": [885, 885, 885, 885, 885, 885],
+  "operating_mode": 3,
+  "readback": "On 2026-11-30, the temporary J command verified ID 12 P=1800 at supported tabletop. One empty E extension and one loaded N extension returned without a motor fault; the operator reported less shake and level, clear jaws. The loaded ring was fully supported before B opened the jaw. Cold-boot application of the revised profile still needs readback after flashing.",
+  "note": "Goal PWM 885 is a ceiling, not a commanded constant duty cycle; it does not prevent overload. The reduced shoulder gain has one empty and one loaded lift/return test, not a ten-cycle endurance test."
+}

@@ -143,7 +143,8 @@ dxl_result_t dxl_ping(uint8_t id, uint16_t *model, uint8_t *firmware)
     return r;
 }
 
-dxl_result_t dxl_read(uint8_t id, uint16_t addr, uint16_t len, uint8_t *data)
+static dxl_result_t read_register(uint8_t id, uint16_t addr, uint16_t len, uint8_t *data,
+                                  uint8_t *diagnostic_status)
 {
     /* Read params: addr L, addr H, len L, len H (P2 p.14) */
     uint8_t p[4];
@@ -152,15 +153,29 @@ dxl_result_t dxl_read(uint8_t id, uint16_t addr, uint16_t len, uint8_t *data)
 
     dxl_packet_t rep;
     dxl_result_t r = transact(id, DXL_INST_READ, p, 4, true, &rep);
-    if (r == DXL_OK)
+    if (r == DXL_OK || (diagnostic_status != NULL && r == DXL_ERR_SERVO && rep.error == 0x80u))
     {
         if (rep.n_params != len)
         {
             return DXL_ERR_BAD_REPLY;
         }
         memcpy(data, rep.params, len);
+        if (diagnostic_status != NULL)
+            *diagnostic_status = rep.error;
+        return DXL_OK;
     }
     return r;
+}
+
+dxl_result_t dxl_read(uint8_t id, uint16_t addr, uint16_t len, uint8_t *data)
+{
+    return read_register(id, addr, len, data, NULL);
+}
+
+dxl_result_t dxl_read_diagnostic(uint8_t id, uint16_t addr, uint16_t len, uint8_t *data,
+                                 uint8_t *status)
+{
+    return read_register(id, addr, len, data, status);
 }
 
 dxl_result_t dxl_write(uint8_t id, uint16_t addr, const uint8_t *data, uint16_t len)

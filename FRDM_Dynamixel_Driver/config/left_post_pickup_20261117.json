@@ -1,0 +1,34 @@
+{
+  "name": "left_post_single_ring_pickup_trial",
+  "date": "2026-11-17",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "source": "FRDM COM3 encoder readings and operator visual checks",
+  "clear_open_pregrip_raw": [2231, 2147, 2405, 1608, 2068, 1121],
+  "initial_grip_raw": [2231, 2148, 2405, 1605, 2071, 970],
+  "gripper_command_raw": 910,
+  "gripper_contact_current_ma": -148,
+  "verified_motion": [
+    {"command": "m 0 -8 0 7 0", "measured_raw": [2230, 2142, 2404, 1612, 2070, 965]},
+    {"command": "m 0 -20 0 18 0", "measured_raw": [2231, 2126, 2405, 1630, 2071, 965]},
+    {"command": "m 0 -19 0 18 0", "measured_raw": [2231, 2103, 2407, 1651, 2069, 965]},
+    {"command": "m 0 -20 0 20 0", "measured_raw": [2231, 2086, 2407, 1670, 2068, 965]},
+    {"command": "m 0 -35 0 35 0", "measured_raw": [2231, 2050, 2408, 1706, 2069, 965]},
+    {"command": "m 0 -35 0 40 0", "measured_raw": [2231, 2014, 2408, 1744, 2069, 965]},
+    {"command": "m 0 -35 0 40 0", "measured_raw": [2231, 1983, 2408, 1786, 2069, 965]},
+    {"command": "m 0 -35 0 40 0", "measured_raw": [2231, 1946, 2408, 1823, 2069, 965]},
+    {"command": "m 0 -35 0 40 0", "measured_raw": [2231, 1907, 2408, 1865, 2069, 965]},
+    {"command": "m 0 -35 0 40 0", "measured_raw": [2231, 1877, 2408, 1903, 2070, 966]},
+    {"command": "m 0 -35 0 40 0", "measured_raw": [2231, 1843, 2408, 1944, 2070, 966], "observation": "Operator reported puzzle being pulled backward. Stop point; not validated for replay."}
+  ],
+  "operator_observation": "Single left-post ring rose along the post, remained level and secure through raw [2231,1877,2408,1903,2070,966]. The following segment pulled the puzzle backward and was stopped.",
+  "return": {
+    "ring_released": true,
+    "operator_confirmed_ring_back_on_post": true,
+    "open_jaw_goal_raw": 1212,
+    "open_pregrip_goal_raw": [2232, 2134, 2400, 1604, 2070, 1212],
+    "final_measured_raw": [2231, 2139, 2407, 1608, 2068, 1212],
+    "final_hardware_errors": [0, 0, 0, 0, 0, 0],
+    "final_torque_enabled": [true, true, true, true, true, true]
+  },
+  "limitations": "Visual checks establish this one physical setup only. The model tool offset and joint calibration remain unverified; the listed path is not a validated general IK solution or a collision-free replay for another setup."
+}

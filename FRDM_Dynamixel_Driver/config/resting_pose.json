@@ -1,0 +1,18 @@
+{
+  "name": "user_taught_resting_pose",
+  "date": "2026-11-17",
+  "controller": "FRDM-MCXN947 D1 console",
+  "frdm_ram_slot": "s3",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "arm_pose_ids": [11, 12, 13, 1, 2],
+  "arm_goal_counts": [2085, 750, 3096, 2458, 2101],
+  "arm_measured_counts_when_taught": [2084, 751, 3094, 2461, 2101],
+  "jaw_id": 3,
+  "jaw_goal_counts": 945,
+  "jaw_measured_counts_when_taught": 945,
+  "operating_mode": 3,
+  "torque_enabled_when_taught": true,
+  "motor_settings_file": "moderate_hold_settings.json",
+  "observation": "User positioned and mechanically supported the arm and confirmed hands and jaws clear before holding torque was enabled. All six motors reported no hardware error or watchdog fault after torque-on.",
+  "recovery_note": "This JSON and the flashed firmware contain the pose. After an FRDM reset, uppercase L reloads s3 into RAM without movement. Do not command a direct motion to these counts from an unrelated pose without checking physical clearance and a route."
+}

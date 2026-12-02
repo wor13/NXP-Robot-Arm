@@ -1,0 +1,96 @@
+{
+  "name": "left_post_single_ring_waypoints",
+  "date": "2026-11-18",
+  "controller": "FRDM-MCXN947 D1 console on COM3",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "motor_settings": {
+    "position_p_gain": [1600, 1600, 1600, 1000, 1000, 1000],
+    "goal_pwm": [700, 700, 700, 700, 700, 700]
+  },
+  "waypoints": [
+    {
+      "name": "left_post_open_pregrip",
+      "frdm_ram_slot": "s0",
+      "arm_goal_raw": [2203, 2206, 2385, 1462, 2049],
+      "arm_measured_raw": [2200, 2212, 2396, 1471, 2050],
+      "jaw_goal_raw": 1101,
+      "jaw_measured_raw": 1101,
+      "operator_observation": "Open jaws centered on the left-post ring and clear of puzzle and post."
+    },
+    {
+      "name": "left_post_first_lift",
+      "frdm_ram_slot": "s1",
+      "arm_goal_raw": [2203, 2175, 2386, 1492, 2049],
+      "arm_measured_raw": [2200, 2195, 2391, 1494, 2050],
+      "jaw_goal_raw": 910,
+      "jaw_measured_raw": 968,
+      "jaw_current_ma": -134,
+      "operator_observation": "Both pads gripped the ring and it rose straight along the post; puzzle remained stationary."
+    },
+    {
+      "name": "left_post_low_lift",
+      "frdm_ram_slot": "s2",
+      "arm_goal_raw": [2203, 2125, 2386, 1542, 2049],
+      "arm_measured_raw": [2200, 2146, 2392, 1545, 2050],
+      "jaw_goal_raw": 910,
+      "jaw_measured_raw": 967,
+      "jaw_current_ma": -128,
+      "operator_estimated_rise_mm": "5–15",
+      "operator_observation": "Ring centered and clear of rubbing; puzzle remained stationary."
+    },
+    {
+      "name": "left_post_mid_lift",
+      "frdm_ram_slot": "s3",
+      "arm_goal_raw": [2203, 2055, 2386, 1612, 2049],
+      "arm_measured_raw": [2200, 2071, 2393, 1613, 2050],
+      "jaw_goal_raw": 910,
+      "jaw_measured_raw": 967,
+      "jaw_current_ma": -126,
+      "operator_estimated_rise_mm": "20–40",
+      "operator_observation": "Ring centered, held level, and clear of the post; puzzle remained stationary."
+    }
+  ],
+  "additional_checkpoints": [
+    {
+      "name": "left_post_elbow_corrected_lift",
+      "source_commands": ["m 0 -14 -5 19 0", "m 0 -14 -5 19 0"],
+      "arm_goal_raw": [2203, 2027, 2376, 1650, 2049],
+      "arm_measured_raw": [2200, 2048, 2386, 1653, 2050],
+      "jaw_goal_raw": 910,
+      "jaw_measured_raw": 967,
+      "jaw_current_ma": -125,
+      "operator_estimated_rise_mm": "30–50",
+      "operator_observation": "Ring remained centered and secure; puzzle stationary."
+    },
+    {
+      "name": "left_post_upper_lift_check_1",
+      "source_commands": ["m 0 -13 -6 20 0", "m 0 -13 -7 19 0"],
+      "arm_goal_raw": [2203, 2001, 2363, 1689, 2049],
+      "arm_measured_raw": [2200, 2021, 2374, 1692, 2050],
+      "jaw_goal_raw": 910,
+      "jaw_measured_raw": 967,
+      "jaw_current_ma": -125,
+      "operator_estimated_rise_mm": "40–60",
+      "operator_observation": "Ring centered, level, and secure; puzzle remained stationary."
+    },
+    {
+      "name": "left_post_upper_lift_check_2",
+      "source_commands": ["m 0 -12 -8 20 0", "m 0 -11 -8 19 0"],
+      "arm_goal_raw": [2203, 1978, 2347, 1728, 2049],
+      "arm_measured_raw": [2200, 1999, 2361, 1731, 2050],
+      "jaw_goal_raw": 910,
+      "jaw_measured_raw": 966,
+      "jaw_current_ma": -120,
+      "operator_estimated_rise_mm": "50–70",
+      "operator_observation": "Ring centered and held; puzzle stationary."
+    }
+  ],
+  "latest_trial": {
+    "command": "m 0 -10 -10 20 0",
+    "arm_goal_raw": [2203, 1968, 2337, 1748, 2049],
+    "arm_measured_raw_before_fault": [2200, 1998, 2352, 1751, 2050],
+    "result": "Console reported coordinated jog settled, but ID 12 did not advance. Subsequent diagnostic reported SERVO_ERROR; fault read showed ID 12 hardware_error=32, status=128, shutdown_mask=52, torque=0, temperature=46 C, voltage=11.6 V. Do not use this trial as a verified waypoint.",
+    "operator_observation": "Arm and ring mechanically supported; puzzle board stationary."
+  },
+  "status": "Four FRDM RAM waypoints and three higher JSON checkpoints recorded and physically verified through approximately 50–70 mm rise. Next lift trial caused ID 12 overload shutdown. Post clearance and return remain unverified."
+}

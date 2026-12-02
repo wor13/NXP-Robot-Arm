@@ -1,0 +1,36 @@
+{
+  "name": "rest_to_left_post_pregrip",
+  "date": "2026-11-18",
+  "controller": "FRDM-MCXN947 D1 console on COM3",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "motor_settings": {
+    "position_p_gain": [1600, 1600, 1600, 1000, 1000, 1000],
+    "goal_pwm": [700, 700, 700, 700, 700, 700]
+  },
+  "rest_start_measured_raw": [2082, 749, 3108, 2477, 2102, 1100],
+  "rest_start_goal_raw": [2085, 749, 3096, 2458, 2101, 1101],
+  "openrb_taught_pregrip_raw": [2203, 2206, 2385, 1462, 2049, 1110],
+  "arm_command_start_raw": [2085, 749, 3096, 2458, 2101],
+  "arm_command_end_raw": [2203, 2206, 2385, 1462, 2049],
+  "route": "19 coordinated m commands; each arm axis linearly interpolated between the start and end goal counts with rounded integer waypoints. Gripper ID 3 held its existing goal 1101.",
+  "segments": 19,
+  "final_measured_raw": [2198, 2208, 2396, 1473, 2052, 1102],
+  "final_goal_raw": [2203, 2206, 2385, 1462, 2049, 1101],
+  "final_torque_enabled": [true, true, true, true, true, true],
+  "final_hardware_errors": [0, 0, 0, 0, 0, 0],
+  "operator_confirmation": "Open jaws centered on the left-post ring and clear of puzzle and post at final pose.",
+  "continuous_replay": {
+    "date": "2026-11-18",
+    "rest_slot": "L restored firmware s3=[2085,750,3096,2458,2101]; g3 moved near rest but arrival wait was cancelled with holding goals retained",
+    "rest_before_route_measured_raw": [2088, 753, 3108, 2477, 2102, 1185],
+    "command": "P",
+    "arm_goal_raw": [2203, 2206, 2385, 1462, 2049],
+    "final_measured_raw": [2198, 2211, 2396, 1471, 2051, 1186],
+    "position_p_gain": [1600, 2240, 1600, 1000, 1000, 1000],
+    "goal_pwm": [700, 700, 700, 700, 700, 700],
+    "hardware_errors": [0, 0, 0, 0, 0, 0],
+    "controller_result": "Continuous rest-to-left-post-pregrip route settled",
+    "operator_confirmation": "Open jaw pads centered around left-post ring and clear of post and puzzle board."
+  },
+  "scope": "One observed rest-to-pregrip traversal in this physical setup. The ring-center Cartesian model and collision margins remain unverified; recheck the setup before replay."
+}

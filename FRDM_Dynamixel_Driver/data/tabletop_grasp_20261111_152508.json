@@ -1,0 +1,54 @@
+{
+  "recorded_at": "2026-11-11T15:25:07.942352-06:00",
+  "source": "FRDM-MCXN947 COM3",
+  "name": "tabletop_grasp",
+  "ids": [
+    11,
+    12,
+    13,
+    1,
+    2,
+    3
+  ],
+  "measured_counts": [
+    2065,
+    2495,
+    2193,
+    1373,
+    2046,
+    979
+  ],
+  "goal_counts": [
+    2063,
+    2490,
+    2193,
+    1403,
+    2045,
+    910
+  ],
+  "jaw_current_ma": -42,
+  "ring_contact": "operator confirmed on tabletop",
+  "lift_verified": false,
+  "lift_test": {
+    "requested_vertical_mm": 5,
+    "result": "arrival_timeout",
+    "measured_counts": [
+      2065,
+      2494,
+      2195,
+      1373,
+      2046,
+      979
+    ],
+    "active_goal_counts": [
+      2063,
+      2468,
+      2204,
+      1415,
+      2045,
+      910
+    ],
+    "jaw_current_ma": -42,
+    "hardware_errors": 0
+  }
+}

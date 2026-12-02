@@ -16,12 +16,33 @@ include(${SdkRootDirPath}/CMakeLists.txt)
 
 include("${board}_${core_id}/board_files.cmake")
 
+option(PLEXUS_ARM_APP "Build the real-arm diagnostic and jog application" OFF)
+option(PLEXUS_ARM_JOG "Enable deliberate one-degree base jogs in the arm application" OFF)
+option(PLEXUS_ARM_D1 "Enable the supervised tabletop pickup console" OFF)
+if(PLEXUS_ARM_JOG AND NOT PLEXUS_ARM_APP)
+    message(FATAL_ERROR "PLEXUS_ARM_JOG requires PLEXUS_ARM_APP")
+endif()
+if(PLEXUS_ARM_D1 AND NOT PLEXUS_ARM_APP)
+    message(FATAL_ERROR "PLEXUS_ARM_D1 requires PLEXUS_ARM_APP")
+endif()
+
+if(PLEXUS_ARM_APP)
+    mcux_add_source(SOURCES arm_main.c arm_bench.c)
+    if(PLEXUS_ARM_JOG)
+        mcux_add_macro(CC "-DPLEXUS_ARM_JOG=1")
+    endif()
+    if(PLEXUS_ARM_D1)
+        mcux_add_source(SOURCES arm_d1.c)
+        mcux_add_macro(CC "-DPLEXUS_ARM_D1=1")
+    endif()
+else()
+    mcux_add_source(SOURCES dxl_step1_main.c fake_servo.c)
+endif()
+
 mcux_add_source(
-    SOURCES dxl_step1_main.c
-	dxl_protocol.c
+    SOURCES dxl_protocol.c
         dxl_port.c
         dxl.c
-        fake_servo.c
 )
 
 mcux_add_include(

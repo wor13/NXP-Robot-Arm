@@ -1,0 +1,15 @@
+{
+  "name": "left_post_pregrip_contact_observation",
+  "date": "2026-11-17",
+  "source": "FRDM-MCXN947 COM3 r and d readback",
+  "motor_ids": [11, 12, 13, 1, 2, 3],
+  "goal_counts": [2232, 2176, 2400, 1627, 2070, 1121],
+  "measured_counts": [2231, 2182, 2402, 1599, 2067, 1119],
+  "torque_enabled": [true, true, true, true, true, true],
+  "hardware_errors": [0, 0, 0, 0, 0, 0],
+  "jaw_current_ma": 8,
+  "id1_present_pwm": 109,
+  "operator_observation": "Jaws level with the left-post ring, barely touching the puzzle.",
+  "status": "Contact observation only. Do not replay as an executable pregrip until the jaw is clear and a settled holding pose is recorded.",
+  "reason": "ID 1 measured 1599 against goal 1627 (28-count discrepancy) while the jaw touched the puzzle. The present PWM was positive 109. A post IK path starting here would be based on a loaded contact state rather than a free pose."
+}

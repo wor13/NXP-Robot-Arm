@@ -61,6 +61,9 @@ void dxl_init(void); /* clears stats; call after dxl_port_init() */
 
 dxl_result_t dxl_ping(uint8_t id, uint16_t *model, uint8_t *firmware);
 dxl_result_t dxl_read(uint8_t id, uint16_t addr, uint16_t len, uint8_t *data);
+/* Diagnostic read: allow data in a status packet with only the hardware alert bit set. */
+dxl_result_t dxl_read_diagnostic(uint8_t id, uint16_t addr, uint16_t len, uint8_t *data,
+                                 uint8_t *status);
 dxl_result_t dxl_write(uint8_t id, uint16_t addr, const uint8_t *data, uint16_t len);
 
 /* Convenience wrappers for 4-byte values (positions) */
